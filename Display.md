@@ -41,11 +41,53 @@ static const uint8_t initCmds[] = {
 
 ### Display Settings
 
-* `FRMCTR1 (B1h)` Frame Rate Control: RTNA=0, FPA=0b110, BPA=0b11 => FR = fosc/((RTNA + 20) x (LINE + FPA + BPA))  with fosc=333KHz and LINE=???
+* `FRMCTR1 (B1h)` Frame Rate Control: 
+````
+RTNA=0
+FPA=0b110
+BPA=0b11
 
-* `MADCTL (36h)` Memory Data Access Control: 0x40 (0b01000000) / MY=0 (T->B) MX=1 (R->L) MV=0 (nor) ML=0 (refresh T->B) RGB=0 (RGB) MH=0 (LCD Ref L->R) Unused=00
+FR = fosc/((RTNA + 20) x (LINE + FPA + BPA))  
+with fosc=333KHz and LINE=???
+````
+
+* `MADCTL (36h)` Memory Data Access Control:
+````
+0x40 (0b01000000)
+MY=0 (T->B) 
+MX=1 (R->L) 
+MV=0 (nor) 
+ML=0 (refresh T->B) 
+RGB=0 (RGB) 
+MH=0 (LCD Ref L->R) 
+Unused=00
+````
+
 * `RASET (2Bh)` Row Address Set: 0, 0, 0, 159
 * 'CASET (2Ah)` Column Address Set: 0, 0, 0, 127
+
+### Synchronization
+
+It looks like the synchronization between the TFT Controller and the MPU can be achieved usign the `Tearing Effect Line (TEON 0x35)` signal.
+
+Accordingly the Pin TE has to be connected to the MPU. Is it the case ? Which pin of the MPU ?
+
+````
+Set TEON mode (set off at power)
+D/CX=1 + WRX up + RDC=1
+bit 0 (TELOM) = 0 => V-Blank is generated
+bit 0 (TELOM) = 1 => V-Blank and H-Blank are generated
+````
+
+TEON value can be accessed using 
+````
+RDDST (09h): Read Display Status 
+To check, looks like the bit 1 of the 4th byte should be set to 1
+
+RDDSM (0Eh): Read Display Signal Mode 
+
+````
+
 
 ## Firmware
 
@@ -62,7 +104,6 @@ Basically, the code
 1. gets the equivalent 16bit value (based on the palette table)
 1. formats the value to be compatible with the SPI transfer (high byte then low byte)
 1. sends each pixel value value, one by one thru SPI using the command `ST7735_RAMWR` (`0x2C`, Memory Write) so 160x128 times
-
 
 ````
 void draw_screen() {
@@ -108,6 +149,8 @@ const uint16_t palette[] = {
     COL(0x000000), // 15
 };
 ````
+
+So that means that the Palette mode is probably slower than the 16bit mode but the framebuffer is half the size (as the 16 colors are hardcoded, could have been coded on a nibble so 1/4 the size...). I don't see any value to use it... Better to code a proper 256 palette mode in assembly.
 
 ### MicroPython classes
 
