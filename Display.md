@@ -64,7 +64,7 @@ Unused=00
 ````
 
 * `RASET (2Bh)` Row Address Set: 0, 0, 0, 159
-* 'CASET (2Ah)` Column Address Set: 0, 0, 0, 127
+* `CASET (2Ah)` Column Address Set: 0, 0, 0, 127
 
 ### Synchronization
 
@@ -101,7 +101,7 @@ This is a software mode, means translated by code into the 16-bit color mode. Th
 Basically, the code 
 
 1. parses each byte of the bytearray (containing the palette index between 0 and 15)
-1. gets the equivalent 16bit value (based on the palette table)
+1. gets the equivalent 16 bit value (based on the palette table)
 1. formats the value to be compatible with the SPI transfer (high byte then low byte)
 1. sends each pixel value value, one by one thru SPI using the command `ST7735_RAMWR` (`0x2C`, Memory Write) so 160x128 times
 
@@ -150,7 +150,7 @@ const uint16_t palette[] = {
 };
 ````
 
-So that means that the Palette mode is probably slower than the 16bit mode but the framebuffer is half the size (as the 16 colors are hardcoded, could have been coded on a nibble so 1/4 the size...). I don't see any value to use it... Better to code a proper 256 palette mode in assembly.
+So that means that the Palette mode is probably slower than the 16 bit mode but the framebuffer is half the size (as the 16 colors are hardcoded, could have been coded on a nibble so 1/4 the size...). I don't see any value to use it... Better to code a proper 256 palette mode in assembly.
 
 ### MicroPython classes
 
@@ -163,23 +163,27 @@ def show(fb, mode)
 - mode: None (RGB565) or any integer (PL8)
 ````
 
- * The MicroPython `framebuf` class which is an helper on top of the `bytearray` whcih some high level primitives:
+The MicroPython `framebuf` class which is an helper on top of the `bytearray` whcih some high level primitives:
 
-   * `FrameBuffer.fill(color)`: Fill the entire screen with the specified color color (hexadecimal number such as white 0xffffff)
-   * `FrameBuffer.pixel(x, y , color)`: if the method does not give color, you can get the color value of the pixel at the specified position. If the color value is given, the specified pixel is set to the given color
-   * `FrameBuffer.hline(x, y, w, c)`: use a pixel with a thickness of 1 from the specified x/y coordinates with w as the pixel length and c for the color to draw a horizontal line
-   * `FrameBuffer.vline(x, y, h, c)`: use a pixel with a thickness of 1 from the specified x/y coordinates with h as the pixel length and c for the color to draw a vertical line
-   * `FrameBuffer.line(x1, x2, y1, y2, c)`: use the thickness of the pixel to be 1 from the specified x1/y1 coordinates, the x2/y2 coordinates to the end point, and c to draw a line segment for the color.
-   * `FrameBuffer.rect(x, y, w, h, c)`: draw a hollow rectangle with a width w, a height h, and a color c with the x/y coordinates as the top left corner of the rectangle.
-   * `FrameBuffer.fill_rect(x, y, w, h, c)`: draw a filled rectangle
-   * `FrameBuffer.text(s, x, y, c)`: s: string (this method can only display ASCII characters, which is the general English alphanumeric and common punctuation), x/y: the upper left corner of the character is the reference point coordinate 
+* `FrameBuffer.fill(color)`: Fill the entire screen with the specified color color (hexadecimal number such as white 0xffffff)
+* `FrameBuffer.pixel(x, y , color)`: if the method does not give color, you can get the color value of the pixel at the specified position. If the color value is given, the specified pixel is set to the given color
+* `FrameBuffer.hline(x, y, w, c)`: use a pixel with a thickness of 1 from the specified x/y coordinates with w as the pixel length and c for the color to draw a horizontal line
+* `FrameBuffer.vline(x, y, h, c)`: use a pixel with a thickness of 1 from the specified x/y coordinates with h as the pixel length and c for the color to draw a vertical line
+* `FrameBuffer.line(x1, x2, y1, y2, c)`: use the thickness of the pixel to be 1 from the specified x1/y1 coordinates, the x2/y2 coordinates to the end point, and c to draw a line segment for the color.
+* `FrameBuffer.rect(x, y, w, h, c)`: draw a hollow rectangle with a width w, a height h, and a color c with the x/y coordinates as the top left corner of the rectangle.
+* `FrameBuffer.fill_rect(x, y, w, h, c)`: draw a filled rectangle
+* `FrameBuffer.text(s, x, y, c)`: s: string (this method can only display ASCII characters, which is the general English alphanumeric and common punctuation), x/y: the upper left corner of the character is the reference point coordinate 
 c: write the character color to FrameBuffer
-   * `FrameBuffer.scroll(xstep, ystep)`: Moves the contents of the FrameBuffer according to the given vector, which will leave the footprint of the previous color in the FrameBuffer
-   * `FrameBuffer.blit (fbuf, x, y, key)`: blit to pos(x,y) except pixel of color key
+* `FrameBuffer.scroll(xstep, ystep)`: Moves the contents of the FrameBuffer according to the given vector, which will leave the footprint of the previous color in the FrameBuffer
+* `FrameBuffer.blit (fbuf, x, y, key)`: blit to pos(x,y) except pixel of color key
 
 And some custom methods (not working...)
-   * `FrameBuffer.loadbmp("x")`: x: The name of the bmp format image stored in the drive letter, you need to have a .bmp suffix such as pic.bmp
-   * `FrameBuffer.loadgif('x', f)`: x: The name of the gif formatted image stored in the drive letter, with a .gif suffix such as pic.gif 
+
+* `FrameBuffer.loadbmp("x")`: x: The name of the bmp format image stored in the drive letter, you need to have a .bmp suffix such as pic.bmp
+* `FrameBuffer.loadgif('x', f)`: x: The name of the gif formatted image stored in the drive letter, with a .gif suffix such as pic.gif 
+
+
+
 
 
 
