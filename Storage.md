@@ -3,8 +3,8 @@
 ## Hardware
 
 The Meowbit has 3 storage capabilities:
- - 1 STM32F401 built-in 512 KB flash
- - 1 2 MB SPI flash (mounted by default) similar to [W25Q80BV](http://www.adafruit.com/product/1564)
+ - 1 STM32F401 built-in 512 KB flash, 
+ - 1 2 MB SPI flash (mounted by default) similar to a [Winbound W25Q16BV](https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q16BV.pdf)
  - 1 SD Card reader
 
 ### SPI Flash
