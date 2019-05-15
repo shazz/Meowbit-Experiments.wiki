@@ -1,0 +1,55 @@
+# WARNING: this is not official information, only in progress retro-engineering
+
+## Hardware
+
+The Meowbit has 3 storage capabilities:
+ - 1 STM32F401 built-in 512 KB flash
+ - 1 2 MB SPI flash (mounted by default) similar to [W25Q80BV](http://www.adafruit.com/product/1564)
+ - 1 SD Card reader
+
+### SPI Flash
+
+ - SPI-1 42mhz max, SPI-2 21mhz max
+ - Using SPI-1: X5-X8, CS, CLK, MISO, MOSI, 3.3v, GND
+ - Chip Select (CS) is connected to pin `PB1`
+
+## APIs
+
+### Filesystem
+
+The filesystem can be accessed using the VFS FAT APIs:
+ - [VFS](https://github.com/shazz/micropython/blob/master/extmod/vfs.h): to mount, navigate in the VFS
+ - [VFS FAT](https://github.com/shazz/micropython/blob/master/extmod/vfs_fat.h)
+ - [FatFs](https://github.com/shazz/micropython/blob/master/lib/oofatfs/ff.h): Generic FAT FS Module
+
+### Low Level 
+
+Data can be read at the low level using the SPI API as in the [Example](https://github.com/shazz/micropython/blob/master/examples/meowbit/spiflash.py). This Example shows how to dialog with the SPI Flash:
+ - erase_chip()
+ - erase()
+ - read_block()
+ - write_block()
+ - getid()
+ - wait()
+
+To init the communication with the flash using the SPI-2 bus (high speed), use the following code:
+````python
+# print("Initializing communication with the 2MB SPI flash")
+cs = pyb.Pin('PB1')
+cs.init(pyb.Pin.OUT_PP)
+cs.high()
+v = bytearray(4)
+spi = SPI(2, SPI.MASTER, baudrate=42000000, polarity=0, phase=0)
+wait()
+getid()
+````
+
+## Performance
+
+## Source code
+ 
+ - [Meowbit spiflash.py](https://github.com/shazz/micropython/blob/master/examples/meowbit/spiflash.p)
+ - [Adafruit W25Q80BV spiflash.py](https://github.com/SpotlightKid/micropython-stm-lib/blob/master/spiflash/spiflash.py)
+ - [Adafruit W25Q80BV spiflash.py](https://github.com/manitou48/pyboard/blob/master/spiflash.py)
+
+ 
