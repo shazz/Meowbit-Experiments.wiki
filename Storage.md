@@ -47,14 +47,16 @@ getid()
 ## Bootloader
 
 At boot, flash is mounted thru USB:
- - size: be 4.1MB
+ - Model: Kittenbo UF2 Bootloader (42.0)
+ - Size: 4.1MB
+ - SN: 0065005A3237510833363831, UUID: 0042-0042
+ - Type: FAT16
 
 When running MicroPython, flash is mounted thru USB:
  - Model: uPy microSD Flash (1.00)
  - Size: 2.2MB
  - SN: 339B388B3237, UUID: DED6-76D5
  - Type: FAT12
- - 
 
 ## Performance
 
