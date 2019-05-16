@@ -44,6 +44,18 @@ wait()
 getid()
 ````
 
+## Bootloader
+
+At boot, flash is mounted thru USB:
+ - size: be 4.1MB
+
+When running MicroPython, flash is mounted thru USB:
+ - Model: uPy microSD Flash (1.00)
+ - Size: 2.2MB
+ - SN: 339B388B3237, UUID: DED6-76D5
+ - Type: FAT12
+ - 
+
 ## Performance
 
 ## Source code
