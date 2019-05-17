@@ -3,9 +3,10 @@
 ## Hardware
 
 The Meowbit has 3 storage capabilities:
- - 1 `STM32F401` built-in 512 KB flash, 
- - 1 2MB SPI flash (mounted by default) similar to a Winbound [W25X32](wiki/flash-W25X32.pdf) or a [W25Q80BV](wiki/flash-W25Q80BV.pdf)
- - 1 SD Card reader
+ - `STM32F401` built-in 512 KB flash, 
+ - 2MB SPI flash (mounted by MicroPython) similar to a Winbound [W25Q80BV](https://github.com/shazz/Meowbit-Experiments/wiki/flash-W25Q80BV.pdf)
+ - 4MB flash (mounted by the bootloader) similar to a Winbound [W25X32](https://github.com/shazz/Meowbit-Experiments/wiki/flash-W25X32.pdf)
+ - SD Card reader
 
 ### STM32F40 built-in flash
 
@@ -15,7 +16,48 @@ The Meowbit has 3 storage capabilities:
 
 ````
 
-### SPI Flash
+### 4MB Flash
+
+Setup by the bootloader:
+
+https://github.com/KittenBot/uf2-meowbit/blob/fat/main_f4.c
+````C
+static void initSpi(){
+    // spi2 pin pb12~15
+    rcc_periph_clock_enable(RCC_GPIOB);
+    rcc_periph_clock_enable(RCC_SPI2);
+    setup_output_pin(CFG_PIN_FLASH_CS);
+    pin_set(CFG_PIN_FLASH_CS, 1);
+
+    gpio_mode_setup(GPIOB, GPIO_MODE_AF, GPIO_PUPD_NONE, GPIO13 | GPIO14 | GPIO15);
+    gpio_set_af(GPIOB, GPIO_AF5, GPIO13 | GPIO14 | GPIO15);
+
+    spi_reset(SPI2);
+    spi_init_master(SPI2, SPI_CR1_BAUDRATE_FPCLK_DIV_4, SPI_CR1_CPOL_CLK_TO_1_WHEN_IDLE,
+                    SPI_CR1_CPHA_CLK_TRANSITION_2, SPI_CR1_DFF_8BIT, SPI_CR1_MSBFIRST);
+    spi_enable_software_slave_management(SPI2);
+    spi_set_nss_high(SPI2);
+    spi_enable(SPI2);
+    DMESG("SPI2 init");
+}
+````
+
+https://github.com/KittenBot/uf2-meowbit/blob/fat/spiflash.c
+
+````C
+	if (!hf2_mode) {
+        if (flag == 2){
+            usb_msc_init(usbd_dev, MSC_EP_IN, 64, MSC_EP_OUT, 64, USBMFGSTRING, "SPI Flash",
+                         "42.00", 4096, read_block_flash, write_block_flash); // 2M flash, 512 byte per block
+        } else {
+            usb_msc_init(usbd_dev, MSC_EP_IN, 64, MSC_EP_OUT, 64, USBMFGSTRING, "UF2 Bootloader",
+                         "42.00", UF2_NUM_BLOCKS, read_block, write_block);
+        }
+	}
+	hf2_init(usbd_dev);
+
+	winusb_setup(usbd_dev);
+````
 
 Source code: https://github.com/KittenBot/uf2-meowbit/blob/fat/spiflash.c
 Type: W25X32
@@ -29,7 +71,9 @@ Type: W25X32
 #define W25X32_CHIPID				0xEF3016
 ````
 
- - SPI1 42mhz max, SPI2 21mhz max
+### 2MB SPI Flash
+
+ - SPI1 42MHz max, SPI2 21MHz max
  - Using SPI-1: X5-X8, CS, CLK, MISO, MOSI, 3.3v, GND
  - Chip Select (CS) is connected to pin `PB1`
 
