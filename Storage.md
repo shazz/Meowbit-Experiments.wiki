@@ -61,10 +61,10 @@ When running MicroPython, flash is mounted thru USB:
 ## Performance
 
 See CSV files:
-- Increasing CPU/Bus/DMA/Memory frequencies doesn't make a big difference
+- Increasing CPU/Bus/DMA/Memory frequencies doesn't make a big difference. Less than 0.85% for bigger blocks
 - readinto() is mostly 2 times faster than read()
 
-Stats at max CPU/RAM/BUSes frequencies:
+Stats at max CPU/RAM/BUSes frequencies on a 64GB SD Card:
 
 |   fb  | block size | time in ms | bytes/ms |
 |:-----:|:----------:|:----------:|:--------:|
@@ -74,7 +74,7 @@ Stats at max CPU/RAM/BUSes frequencies:
 
 ## Source code
  
- - [Meowbit spiflash.py](https://github.com/shazz/micropython/blob/master/examples/meowbit/spiflash.p)
+ - [Meowbit spiflash.py](https://github.com/shazz/micropython/blob/master/examples/meowbit/spiflash.py)
  - [Adafruit W25Q80BV spiflash.py](https://github.com/SpotlightKid/micropython-stm-lib/blob/master/spiflash/spiflash.py)
  - [Adafruit W25Q80BV spiflash.py](https://github.com/manitou48/pyboard/blob/master/spiflash.py)
 
