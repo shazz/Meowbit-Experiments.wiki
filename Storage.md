@@ -177,7 +177,34 @@ spi = SPI(2, SPI.MASTER, baudrate=42000000, polarity=0, phase=0)
 wait()
 getid()
 ````
+### High Level
 
+From a C module, to read/write file from any kind of storage, mount points should be retrieved.
+
+Example code:
+
+````C
+#include "extmod/vfs.h"
+#include "extmod/vfs_fat.h"
+
+const char *p_out;
+fs_user_mount_t *vfs_fat;
+FRESULT res;
+FIL fp;
+
+// retrieve VFS FAT mount
+mp_vfs_mount_t *vfs = mp_vfs_lookup_path(filename, &p_out);
+if (vfs != MP_VFS_NONE && vfs != MP_VFS_ROOT) {
+	vfs_fat = MP_OBJ_TO_PTR(vfs->obj);
+}
+else {
+	printf("Cannot find user mount for %s\n", filename);
+	return mp_const_none;
+}    
+
+res = f_open(&vfs_fat->fatfs, &fp, filename, FA_READ);
+
+````
 ## Bootloader
 
 At boot, flash is mounted thru USB:
