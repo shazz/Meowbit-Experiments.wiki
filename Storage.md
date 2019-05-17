@@ -3,13 +3,13 @@
 ## Hardware
 
 The Meowbit has 3 storage capabilities:
- - 1 STM32F401 built-in 512 KB flash, 
- - 1 2 MB SPI flash (mounted by default) similar to a [Winbound W25Q16BV](https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q16BV.pdf)
+ - 1 `STM32F401` built-in 512 KB flash, 
+ - 1 2MB SPI flash (mounted by default) similar to a [Winbound W25Q16BV](https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q16BV.pdf)
  - 1 SD Card reader
 
 ### SPI Flash
 
- - SPI-1 42mhz max, SPI-2 21mhz max
+ - SPI1 42mhz max, SPI2 21mhz max
  - Using SPI-1: X5-X8, CS, CLK, MISO, MOSI, 3.3v, GND
  - Chip Select (CS) is connected to pin `PB1`
 
@@ -25,12 +25,12 @@ The filesystem can be accessed using the VFS FAT APIs:
 ### Low Level 
 
 Data can be read at the low level using the SPI API as in the [Example](https://github.com/shazz/micropython/blob/master/examples/meowbit/spiflash.py). This Example shows how to dialog with the SPI Flash:
- - erase_chip()
- - erase()
- - read_block()
- - write_block()
- - getid()
- - wait()
+ - `erase_chip()`
+ - `erase()`
+ - `read_block()`
+ - `write_block()`
+ - `getid()`
+ - `wait()`
 
 To init the communication with the flash using the SPI-2 bus (high speed), use the following code:
 ````python
@@ -47,30 +47,42 @@ getid()
 ## Bootloader
 
 At boot, flash is mounted thru USB:
- - Model: Kittenbo UF2 Bootloader (42.0)
- - Size: 4.1MB
- - SN: 0065005A3237510833363831, UUID: 0042-0042
- - Type: FAT16
+ - `Model`: Kittenbo UF2 Bootloader (42.0)
+ - `Size`: 4.1MB
+ - `SN`: 0065005A3237510833363831, `UUID`: 0042-0042
+ - `Type`: FAT16
 
 When running MicroPython, flash is mounted thru USB:
- - Model: uPy microSD Flash (1.00)
- - Size: 2.2MB
- - SN: 339B388B3237, UUID: DED6-76D5
- - Type: FAT12
+ - `Model`: uPy microSD Flash (1.00)
+ - `Size`: 2.2MB
+ - `SN`: 339B388B3237, `UUID`: DED6-76D5
+ - `Type`: FAT12
 
 ## Performance
 
 See CSV files:
-- Increasing CPU/Bus/DMA/Memory frequencies doesn't make a big difference. Less than 0.85% for bigger blocks
-- readinto() is mostly 2 times faster than read()
 
-Stats at max CPU/RAM/BUSes frequencies on a 64GB SD Card:
+ 1. Frequencies impact
 
-|   fb  | block size | time in ms | bytes/ms |
-|:-----:|:----------:|:----------:|:--------:|
-|  4bpp |    10240   |   2.45233  |  4175.62 |
-|  8bpp |    20480   |   5.75184  |  3560.60 |
-| 16bpp |    40960   |   6.57845  |  6226.39 |
+ - As the SD Cards use the `SDIO` interface (up to 48MHz), increasing CPU/Bus/DMA/Memory frequencies doesn't make a big difference. Less than 0.85% for bigger blocks.
+ - 2MB flash is connected to `SPI2` so frequencies change have a big impact
+ - `readinto()` is mostly 2 times faster than read()
+
+Statistics for `readinto()`
+
+fb	block size	time in ms	bytes/ms	Bus	Interface	Type
+4bpp	10240	2.45233	4175.62	APB2 (84 MHz)	SDIO (48MHz)	SD 64GB
+8bpp	20480	5.75184	3560.60	APB2 (84 MHz)	SDIO (48MHz)	SD 64GB
+16bpp	40960	6.57845	6226.39	APB2 (84 MHz)	SDIO (48MHz)	SD 64GB
+						
+4bpp	10240	4.1815	2448.88	APB1 (42 MHz)	SPI2 (21MHz)	Flash 2MB
+8bpp	20480	8.32055	2461.38	APB1 (42 MHz)	SPI2 (21MHz)	Flash 2MB
+16bpp	40960	16.61015	2465.96	APB1 (42 MHz)	SPI2 (21MHz)	Flash 2MB
+						
+4bpp	10240	12.1663	841.67	APB1 (14 MHz)	SPI2 (7MHz)	Flash 2MB
+8bpp	20480	24.2449	844.71	APB1 (14 MHz)	SPI2 (7MHz)	Flash 2MB
+16bpp	40960	48.4243	845.86	APB1 (14 MHz)	SPI2 (7MHz)	Flash 2MB
+
 
 ## Source code
  
