@@ -70,6 +70,7 @@ https://github.com/KittenBot/uf2-meowbit/blob/fat/spiflash.c
 ````
 
 Source code: https://github.com/KittenBot/uf2-meowbit/blob/fat/spiflash.c
+
 Type: W25X32
 
 ````
@@ -91,7 +92,7 @@ Type: W25X32
 
 The flash is mounted by the MicroPython REPL at start. Mount Points are:
 
- - `/sd` (or `/sd`, `/sd2`, `/sd3`, `/sd4`). if `SKIPSD` file available on the SD card, will be skipped.
+ - `/sd` (or `/sd`, `/sd2`, `/sd3`, `/sd4`). if `SKIPSD` file available on flash, will be skipped.
  - `/flash`
 
 [mpconfigboard.h](https://github.com/shazz/micropython/blob/master/ports/stm32/boards/MEOWBIT/mpconfigboard.h)
