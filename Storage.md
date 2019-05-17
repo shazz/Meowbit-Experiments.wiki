@@ -3,9 +3,9 @@
 ## Hardware
 
 The Meowbit has 3 storage capabilities:
- - `STM32F401` built-in 512 KB flash, 
- - 2MB SPI flash (mounted by MicroPython) similar to a Winbound [W25Q80BV](https://github.com/shazz/Meowbit-Experiments/wiki/flash-W25Q80BV.pdf)
- - 4MB flash (mounted by the bootloader) similar to a Winbound [W25X32](https://github.com/shazz/Meowbit-Experiments/wiki/flash-W25X32.pdf)
+ - [STM32F401](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/stm32f401re.pdf) built-in 512 KB flash, 
+ - 2MB SPI flash (mounted by MicroPython) similar to a Winbound [W25Q80BV](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25Q80BV.pdf)
+ - 4MB flash (mounted by the bootloader) similar to a Winbound [W25X32](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25X32.pdf)
  - SD Card reader
 
 ### STM32F40 built-in flash
