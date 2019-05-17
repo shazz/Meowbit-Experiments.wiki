@@ -70,19 +70,19 @@ See CSV files:
 
 Statistics for `readinto()`
 
-fb	block size	time in ms	bytes/ms	Bus	Interface	Type
-4bpp	10240	2.45233	4175.62	APB2 (84 MHz)	SDIO (48MHz)	SD 64GB
-8bpp	20480	5.75184	3560.60	APB2 (84 MHz)	SDIO (48MHz)	SD 64GB
-16bpp	40960	6.57845	6226.39	APB2 (84 MHz)	SDIO (48MHz)	SD 64GB
-						
-4bpp	10240	4.1815	2448.88	APB1 (42 MHz)	SPI2 (21MHz)	Flash 2MB
-8bpp	20480	8.32055	2461.38	APB1 (42 MHz)	SPI2 (21MHz)	Flash 2MB
-16bpp	40960	16.61015	2465.96	APB1 (42 MHz)	SPI2 (21MHz)	Flash 2MB
-						
-4bpp	10240	12.1663	841.67	APB1 (14 MHz)	SPI2 (7MHz)	Flash 2MB
-8bpp	20480	24.2449	844.71	APB1 (14 MHz)	SPI2 (7MHz)	Flash 2MB
-16bpp	40960	48.4243	845.86	APB1 (14 MHz)	SPI2 (7MHz)	Flash 2MB
-
+|   fb  | block size | time in ms | bytes/ms |      Bus      |   Interface  |    Type   |
+|:-----:|:----------:|:----------:|:--------:|:-------------:|:------------:|:---------:|
+|  4bpp |    10240   |   2.45233  |  4175.62 | APB2 (84 MHz) | SDIO (48MHz) |  SD 64GB  |
+|  8bpp |    20480   |   5.75184  |  3560.60 | APB2 (84 MHz) | SDIO (48MHz) |  SD 64GB  |
+| 16bpp |    40960   |   6.57845  |  6226.39 | APB2 (84 MHz) | SDIO (48MHz) |  SD 64GB  |
+|       |            |            |          |               |              |           |
+|  4bpp |    10240   |   4.1815   |  2448.88 | APB1 (42 MHz) | SPI2 (21MHz) | Flash 2MB |
+|  8bpp |    20480   |   8.32055  |  2461.38 | APB1 (42 MHz) | SPI2 (21MHz) | Flash 2MB |
+| 16bpp |    40960   |  16.61015  |  2465.96 | APB1 (42 MHz) | SPI2 (21MHz) | Flash 2MB |
+|       |            |            |          |               |              |           |
+|  4bpp |    10240   |   12.1663  |  841.67  | APB1 (14 MHz) |  SPI2 (7MHz) | Flash 2MB |
+|  8bpp |    20480   |   24.2449  |  844.71  | APB1 (14 MHz) |  SPI2 (7MHz) | Flash 2MB |
+| 16bpp |    40960   |   48.4243  |  845.86  | APB1 (14 MHz) |  SPI2 (7MHz) | Flash 2MB |
 
 ## Source code
  
