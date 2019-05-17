@@ -5,7 +5,7 @@
 The Meowbit has 3 storage capabilities:
  - [STM32F401](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/stm32f401re.pdf) built-in 512 KB flash, 
  - 2MB SPI flash (mounted by MicroPython) similar to a Winbound [W25Q80BV](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25Q80BV.pdf) connected to SPI2
- - 4MB SPIflash (mounted by the bootloader) similar to a Winbound [W25X32](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25X32.pdf) connected to SPI2
+ - 4MB SPI flash (mounted by the bootloader) similar to a Winbound [W25X32](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25X32.pdf) connected to SPI2
  - SD Card reader connected to SDIO interface
 
 ### STM32F40 built-in flash
@@ -20,6 +20,8 @@ code: https://github.com/KittenBot/uf2-meowbit/blob/fat/main_f4.c
 ````
 
 ### 4MB Flash
+
+ - Winbound W25X32 4MB SPI flash, mounted by the bootloader to run U2F applications
 
 ````
 // FLASH_BYTES = 0x80000
@@ -81,6 +83,8 @@ Type: W25X32
 
 ### 2MB SPI Flash
 
+ - Winbound W25Q80BV 2MB SPI flash, mounted by MicroPython to run python applications
+
  - SPI1 42MHz max, SPI2 21MHz max
  - Using SPI-1: X5-X8, CS, CLK, MISO, MOSI, 3.3v, GND
  - Chip Select (CS) is connected to pin `PB1`
@@ -96,6 +100,7 @@ The filesystem can be accessed using the VFS FAT APIs:
 
 ### Low Level 
 
+#### 2MB SPI flash
 Data can be read at the low level using the SPI API as in the [Example](https://github.com/shazz/micropython/blob/master/examples/meowbit/spiflash.py). This Example shows how to dialog with the SPI Flash:
  - `erase_chip()`
  - `erase()`
