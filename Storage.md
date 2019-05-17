@@ -89,6 +89,62 @@ Type: W25X32
  - Using SPI-1: X5-X8, CS, CLK, MISO, MOSI, 3.3v, GND
  - Chip Select (CS) is connected to pin `PB1`
 
+The flash is mounted by the MicroPython REPL at start. Mount Points are:
+
+ - `/sd` (or `/sd`, `/sd2`, `/sd3`, `/sd4`). if `SKIPSD` file available on the SD card, will be skipped.
+ - `/flash`
+
+[mpconfigboard.h](https://github.com/shazz/micropython/blob/master/ports/stm32/boards/MEOWBIT/mpconfigboard.h)
+````C
+#define MICROPY_HW_ENABLE_STORAGE   (1)
+#define MICROPY_HW_HAS_FLASH        (1)
+#define MICROPY_HW_ENABLE_USB       (1)
+#define MICROPY_HW_HAS_SDCARD       (1)
+#define MICROPY_HW_ENABLE_INTERNAL_FLASH_STORAGE (0)
+````
+
+[main.c](https://github.com/shazz/micropython/blob/uf2/ports/stm32/main.c)
+````C
+    #if MICROPY_HW_ENABLE_USB
+    pyb_usb_init0();
+    #endif
+
+    // Initialise the local flash filesystem.
+    // Create it if needed, mount in on /flash, and set it as current dir.
+    bool mounted_flash = false;
+    #if MICROPY_HW_ENABLE_STORAGE
+    mounted_flash = init_flash_fs(reset_mode);
+    #endif
+
+    bool mounted_sdcard = false;
+    #if MICROPY_HW_HAS_SDCARD
+    // if an SD card is present then mount it on /sd/
+    if (sdcard_is_present()) {
+        // if there is a file in the flash called "SKIPSD", then we don't mount the SD card
+        if (!mounted_flash || f_stat(&fs_user_mount_flash.fatfs, "/SKIPSD", NULL) != FR_OK) {
+            mounted_sdcard = init_sdcard_fs();
+        }
+    }
+    #endif
+
+    #if MICROPY_HW_ENABLE_USB
+    // if the SD card isn't used as the USB MSC medium then use the internal flash
+    if (pyb_usb_storage_medium == PYB_USB_STORAGE_MEDIUM_NONE) {
+        pyb_usb_storage_medium = PYB_USB_STORAGE_MEDIUM_FLASH;
+    }
+    #endif
+
+    // set sys.path based on mounted filesystems (/sd is first so it can override /flash)
+    if (mounted_sdcard) {
+        mp_obj_list_append(mp_sys_path, MP_OBJ_NEW_QSTR(MP_QSTR__slash_sd));
+        mp_obj_list_append(mp_sys_path, MP_OBJ_NEW_QSTR(MP_QSTR__slash_sd_slash_lib));
+    }
+    if (mounted_flash) {
+        mp_obj_list_append(mp_sys_path, MP_OBJ_NEW_QSTR(MP_QSTR__slash_flash));
+        mp_obj_list_append(mp_sys_path, MP_OBJ_NEW_QSTR(MP_QSTR__slash_flash_slash_lib));
+    }
+````
+
 ## APIs
 
 ### Filesystem
