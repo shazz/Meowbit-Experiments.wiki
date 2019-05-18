@@ -2,15 +2,15 @@
 
 ## Hardware
 
-The Meowbit has 3 storage capabilities:
+The Meowbit has 4 storage capabilities:
  - [STM32F401](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/stm32f401re.pdf) built-in 512 KB flash, 
- - 2MB SPI flash (mounted by MicroPython) similar to a Winbound [W25Q80BV](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25Q80BV.pdf) connected to SPI2
- - 4MB SPI flash (mounted by the bootloader) similar to a Winbound [W25X32](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25X32.pdf) connected to SPI2
+ - 2MB SPI flash (mounted by MicroPython) - Winbound [W25Q80BV](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25Q80BV.pdf) connected to SPI2
+ - 4MB SPI flash (mounted by the bootloader) - Winbound [W25X32](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25X32.pdf) connected to SPI2
  - SD Card reader connected to SDIO interface
 
 ### STM32F40 built-in flash
 
- - 512 KB Flash, not exposed to the applications, reserved to the bootloader
+ - 512 KB Flash, not exposed to the applications, reserved for the bootloader
 
 code: https://github.com/KittenBot/uf2-meowbit/blob/fat/main_f4.c
 
@@ -19,9 +19,9 @@ code: https://github.com/KittenBot/uf2-meowbit/blob/fat/main_f4.c
 #define BOARD_FLASH_SIZE (512 * 1024)
 ````
 
-### 4MB Flash
+### 4MB SPI Flash
 
- - Winbound W25X32 4MB SPI flash, mounted by the bootloader to run U2F applications
+ - Winbound Winbound [W25X32](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25X32.pdf) 4MB SPI flash, mounted by the bootloader to run U2F applications
 
 ````
 // FLASH_BYTES = 0x80000
@@ -30,7 +30,7 @@ code: https://github.com/KittenBot/uf2-meowbit/blob/fat/main_f4.c
 
 Setup by the bootloader:
 
-https://github.com/KittenBot/uf2-meowbit/blob/fat/main_f4.c
+[main_f4.c](https://github.com/KittenBot/uf2-meowbit/blob/fat/main_f4.c)
 ````C
 static void initSpi(){
     // spi2 pin pb12~15
@@ -52,8 +52,7 @@ static void initSpi(){
 }
 ````
 
-https://github.com/KittenBot/uf2-meowbit/blob/fat/spiflash.c
-
+[spiflash.c](https://github.com/KittenBot/uf2-meowbit/blob/fat/spiflash.c)
 ````C
 	if (!hf2_mode) {
         if (flag == 2){
@@ -69,10 +68,6 @@ https://github.com/KittenBot/uf2-meowbit/blob/fat/spiflash.c
 	winusb_setup(usbd_dev);
 ````
 
-Source code: https://github.com/KittenBot/uf2-meowbit/blob/fat/spiflash.c
-
-Type: W25X32
-
 ````
 #define FLASH_PAGE_SIZE			256
 #define FLASH_SECTOR_SIZE		4096
@@ -84,7 +79,7 @@ Type: W25X32
 
 ### 2MB SPI Flash
 
- - Winbound W25Q80BV 2MB SPI flash, mounted by MicroPython to run python applications
+ - Winbound [W25Q80BV](https://github.com/shazz/Meowbit-Experiments/raw/master/wiki/flash-W25Q80BV.pdf) 2MB SPI flash, mounted by MicroPython (in addition to SD cards) to run python applications
 
  - SPI1 42MHz max, SPI2 21MHz max
  - Using SPI-1: X5-X8, CS, CLK, MISO, MOSI, 3.3v, GND
@@ -158,6 +153,7 @@ The filesystem can be accessed using the VFS FAT APIs:
 ### Low Level 
 
 #### 2MB SPI flash
+
 Data can be read at the low level using the SPI API as in the [Example](https://github.com/shazz/micropython/blob/master/examples/meowbit/spiflash.py). This Example shows how to dialog with the SPI Flash:
  - `erase_chip()`
  - `erase()`
@@ -217,6 +213,7 @@ os.statvfs('/flash')
 (2048, 2048, 1014, 308, 308, 0, 0, 0, 0, 255)
 ````
 
+statvfs structure:
  - `f_bsize` – file system block size
  - `f_frsize` – fragment size
  - `f_blocks` – size of fs in f_frsize units
@@ -228,19 +225,20 @@ os.statvfs('/flash')
  - `f_flag` – mount flags
  - `f_namemax` – maximum filename length
 
-
 ## Bootloader
 
 At boot, flash is mounted thru USB:
  - `Model`: Kittenbo UF2 Bootloader (42.0)
  - `Size`: 4.1MB
- - `SN`: 0065005A3237510833363831, `UUID`: 0042-0042
+ - `SN`: 0065005A3237510833363831
+ - `UUID`: 0042-0042
  - `Type`: FAT16
 
 When running MicroPython, flash is mounted thru USB:
  - `Model`: uPy microSD Flash (1.00)
  - `Size`: 2.2MB
- - `SN`: 339B388B3237, `UUID`: DED6-76D5
+ - `SN`: 339B388B3237
+ - `UUID`: DED6-76D5
  - `Type`: FAT12
 
 ## Performance
@@ -263,7 +261,7 @@ Statistics for `readinto()`
 |  8bpp |    20480   |   5.75184  |  3560.60 | 3.40 | APB2 (84 MHz) | SDIO (48MHz) | SD 64GB |
 | 16bpp |    40960   |   6.57845  |  6226.39 | 5.94 | APB2 (84 MHz) | SDIO (48MHz) | SD 64GB |
 
- - SPI Flash:
+ - SPI 2MB Flash:
 
 |   fb  | block size | time in ms | bytes/ms | MB/s |      Bus      |   Interface  |    Type   |
 |:-----:|:----------:|:----------:|:--------:|:----:|:-------------:|:------------:|:---------:|
@@ -271,7 +269,7 @@ Statistics for `readinto()`
 |  8bpp |    20480   |   8.32055  |  2461.38 | 2.35 | APB1 (42 MHz) | SPI2 (21MHz) | Flash 2MB |
 | 16bpp |    40960   |  16.61015  |  2465.96 | 2.35 | APB1 (42 MHz) | SPI2 (21MHz) | Flash 2MB |
 
- - SPI Flash
+ - SPI 2MB Flash
 
 |   fb  | block size | time in ms | bytes/ms | MB/s |      Bus      |  Interface  |    Type   |
 |:-----:|:----------:|:----------:|:--------:|:----:|:-------------:|:-----------:|:---------:|
@@ -280,7 +278,9 @@ Statistics for `readinto()`
 | 16bpp |    40960   |   48.4243  |  845.86  | 0.81 | APB1 (14 MHz) | SPI2 (7MHz) | Flash 2MB |
 
 ## Source code
- 
+
+### W25Q80BV 2MB SPI flash:
+
  - [Meowbit spiflash.py](https://github.com/shazz/micropython/blob/master/examples/meowbit/spiflash.py)
  - [Adafruit W25Q80BV spiflash.py](https://github.com/SpotlightKid/micropython-stm-lib/blob/master/spiflash/spiflash.py)
  - [Adafruit W25Q80BV spiflash.py](https://github.com/manitou48/pyboard/blob/master/spiflash.py)
