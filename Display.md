@@ -70,7 +70,7 @@ Unused=00
 
 It looks like the synchronization between the TFT Controller and the MPU can be achieved usign the `Tearing Effect Line (TEON 0x35)` signal.
 
-Accordingly the Pin TE has to be connected to the MPU. Is it the case ? Which pin of the MPU ?
+Accordingly the Pin TE has to be connected to the MPU. Is it the case ? Which pin of the MPU ? 
 
 ````
 Set TEON mode (set off at power)
@@ -93,7 +93,6 @@ RDDSM (0Eh): Read Display Signal Mode
 
 Bootloader Flasher Source-code: [screen.c](https://github.com/KittenBot/uf2-meowbit/blob/fat/screen.c)
 
-Hard to know yet how the KittenBot `SCREEN` MicroPython class is implemented but probably similar to the flasher screen:
 
 ### 16 colors palette mode
 
@@ -154,7 +153,7 @@ So that means that the Palette mode is probably slower than the 16 bit mode but 
 
 ### MicroPython classes
 
-The fork of MicroPython for Meowbit (not open source) provides:
+The fork of MicroPython for Meowbit provides:
  * The `SCREEN` class with only one method: 
 
 ````
@@ -177,7 +176,7 @@ c: write the character color to FrameBuffer
 * `FrameBuffer.scroll(xstep, ystep)`: Moves the contents of the FrameBuffer according to the given vector, which will leave the footprint of the previous color in the FrameBuffer
 * `FrameBuffer.blit (fbuf, x, y, key)`: blit to pos(x,y) except pixel of color key
 
-And some custom methods (not working...)
+And some custom methods (not working from SD, only from flash)
 
 * `FrameBuffer.loadbmp("x")`: x: The name of the bmp format image stored in the drive letter, you need to have a .bmp suffix such as pic.bmp
 * `FrameBuffer.loadgif('x', f)`: x: The name of the gif formatted image stored in the drive letter, with a .gif suffix such as pic.gif 
