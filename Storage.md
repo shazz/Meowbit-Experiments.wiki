@@ -203,8 +203,32 @@ else {
 }    
 
 res = f_open(&vfs_fat->fatfs, &fp, filename, FA_READ);
-
 ````
+
+In MicroPython the os library provides all operations to navigate within the mounted storage:
+````python
+import os
+os.listdir()
+os.chdir('/')
+os.listdir()
+os.statvfs('/sd')
+(32768, 32768, 1911819, 1903501, 1903501, 0, 0, 0, 0, 255)
+os.statvfs('/flash')
+(2048, 2048, 1014, 308, 308, 0, 0, 0, 0, 255)
+````
+
+ - `f_bsize` – file system block size
+ - `f_frsize` – fragment size
+ - `f_blocks` – size of fs in f_frsize units
+ - `f_bfree` – number of free blocks
+ - `f_bavail` – number of free blocks for unpriviliged users
+ - `f_files` – number of inodes
+ - `f_ffree` – number of free inodes
+ - `f_favail` – number of free inodes for unpriviliged users
+ - `f_flag` – mount flags
+ - `f_namemax` – maximum filename length
+
+
 ## Bootloader
 
 At boot, flash is mounted thru USB:
