@@ -21,25 +21,28 @@
 Those number are the processing average time including
 - read a file from the SD card
 - process the file
-- fill the framebuffer's bytearray
+- fill the framebuffer's `bytearray`
 
 Blitting to screen is not included.
 
+| Decoder | Format | CPU | AHB | APB1 | APB2 | Average time in ms | Freq improvement |
+|:-------:|:------:|:---:|:---:|:----:|:----:|:------------------:|:----------------:|
+|   BMP   | RGB565 |  56 |  56 |  14  |  28  |        72.75       |                  |
+|   BMP   | RGB565 |  84 |  84 |  42  |  84  |        51.89       |      -28.68%     |
+|   JPEG  | RGB565 |  56 |  56 |  14  |  28  |       224.88       |                  |
+|   JPEG  | RGB565 |  84 |  84 |  42  |  84  |       153.26       |      -31.85%     |
+|   P16   |  PAL16 |  56 |  56 |  14  |  28  |        3.71        |                  |
+|   P16   |  PAL16 |  84 |  84 |  42  |  84  |        3.04        |      -18.10%     |
+|  P16+Py |  PAL16 |  56 |  56 |  14  |  28  |        4.37        |                  |
+|  P16+Py |  PAL16 |  84 |  84 |  42  |  84  |        3.47        |      -20.58%     |
+|   P256  | PAL256 |  56 |  56 |  14  |  28  |        5.05        |                  |
+|   P256  | PAL256 |  84 |  84 |  42  |  84  |        3.91        |      -22.47%     |
+| P256+Py | PAL256 |  56 |  56 |  14  |  28  |        5.68        |                  |
+| P256+Py | PAL256 |  84 |  84 |  42  |  84  |        4.34        |      -23.64%     |
 
-| Decoder | Format |    CPU   |    AHB   |   APB1   |   APB2   | Average time in ms | Freq improvement |        Notes       |
-|:-------:|:------:|:--------:|:--------:|:--------:|:--------:|:------------------:|:----------------:|:------------------:|
-|   bmp   | RGB565 | 56000000 | 56000000 | 14000000 | 28000000 |        72.75       |                  |                    |
-|   bmp   | RGB565 | 84000000 | 84000000 | 42000000 | 84000000 |        51.89       |      -28.68%     |                    |
-|   jpeg  | RGB565 | 56000000 | 56000000 | 14000000 | 28000000 |       224.88       |                  |                    |
-|   jpeg  | RGB565 | 84000000 | 84000000 | 42000000 | 84000000 |       153.26       |      -31.85%     |                    |
-|   p16   |  PAL16 | 56000000 | 56000000 | 14000000 | 28000000 |        3.71        |                  |   using f_read()   |
-|   p16   |  PAL16 | 84000000 | 84000000 | 42000000 | 84000000 |        3.04        |      -18.10%     |   using f_read()   |
-|  p16_py |  PAL16 | 56000000 | 56000000 | 14000000 | 28000000 |        4.37        |                  | using f.readinto() |
-|  p16_py |  PAL16 | 84000000 | 84000000 | 42000000 | 84000000 |        3.47        |      -20.58%     | using f.readinto() |
-|   p256  | PAL256 | 56000000 | 56000000 | 14000000 | 28000000 |        5.05        |                  |   using f_read()   |
-|   p256  | PAL256 | 84000000 | 84000000 | 42000000 | 84000000 |        3.91        |      -22.47%     |   using f_read()   |
-| p256_py | PAL256 | 56000000 | 56000000 | 14000000 | 28000000 |        5.68        |                  | using f.readinto() |
-| p256_py | PAL256 | 84000000 | 84000000 | 42000000 | 84000000 |        4.34        |      -23.64%     | using f.readinto() |
+Notes:
+ - P16/P256+Py means the reading of the file content was done in Python using `f.readinto(fbuf)` 
+
 Reminder: 
  - a frame at 60Hz = 16.66ms / 50Hz = 20ms
  - 25 Fps = 40ms per frame max
