@@ -4,6 +4,14 @@
 
 ## Performance
 
+Those number are the processing average time including
+- read a file from the SD card
+- process the file
+- fill the framebuffer's bytearray
+
+Blitting to screen is not included.
+
+
 | decoder | format |    CPU   |    AHB   |   APB1   |   APB2   | average time in ms |
 |:-------:|:------:|:--------:|:--------:|:--------:|:--------:|:------------------:|
 |   jpeg  | RGB565 | 56000000 | 56000000 | 14000000 | 28000000 |       225.893      |
