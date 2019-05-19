@@ -13,14 +13,13 @@
    - [x] no palette
    - [ ] with custom palette
 
-
 ## API
 
- - Image.loadbmp(filename, [x, y])
- - Image.loadgif(filename, [x, y, callback])
- - Image.loadjpeg(filename)
- - Image.loadp16(filename)
- - Image.loadp256(filename)
+ - `Image.loadbmp(filename, [x, y])`
+ - `Image.loadgif(filename, [x, y, callback])`
+ - `Image.loadjpeg(filename)`
+ - `Image.loadp16(filename)`
+ - `Image.loadp256(filename)`
 
 Example:
 ````python
