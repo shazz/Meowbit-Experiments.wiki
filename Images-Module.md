@@ -18,3 +18,7 @@ Blitting to screen is not included.
 |   bmp   | RGB565 | 56000000 | 56000000 | 14000000 | 28000000 |       72.9034      |
 |   jpeg  | RGB565 | 84000000 | 84000000 | 42000000 | 84000000 |      153.8627      |
 |   bmp   | RGB565 | 84000000 | 84000000 | 42000000 | 84000000 |       52.0069      |
+
+Reminder: 
+ - a frame at 60Hz = 16.66ms / 50Hz = 20ms
+ - 25 Fps = 40ms per frame max
