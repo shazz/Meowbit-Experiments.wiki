@@ -1,4 +1,18 @@
 ## Supported Formats
+ - [x] BMP from Meowbit official fork
+   - 24bits only
+   - no compression
+ - [x] GIF - from Meowbit official fork
+   - animated only
+ - [x] JPEG - modified [picojpeg](https://github.com/PrometheanDesign/picojpeg/tree/master/test)
+   - no progressive JPEG
+ - [ ] Raw 256, 8bpp indexed palette mode
+   - [x] no palette
+   - [ ] with custom palette
+ - [ ] Raw 16, 4bpp indexed palette 
+   - [x] no palette
+   - [ ] with custom palette
+
 
 ## API
 
