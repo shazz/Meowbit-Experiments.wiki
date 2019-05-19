@@ -61,7 +61,21 @@ Blitting to screen is not included.
 | P256+Py | PAL256 |  84 |  84 |  42  |  84  |        4.34        |      -23.64%     |
 
 Notes:
- - P16/P256+Py means the reading of the file content was done in Python using `f.readinto(fbuf)` 
+ - P16/P256+Py means it doesn't use the Module, the reading of the file content was done in Python using `f.readinto(fbuf)`. That's to see how managing the file in C is faster.
+
+````python
+import pyb
+import framebuf
+
+fbuf = bytearray(80*128)
+tft = pyb.SCREEN()
+fb = framebuf.FrameBuffer(fbuf, 160, 128, framebuf.PAL16, 160, framebuf.PAL16_C64)
+
+with open("images/test.p16", "rb") as f:
+    f.readinto(fbuf)
+    tft.show(fb)
+````
+
 
 Reminder: 
  - a frame at 60Hz = 16.66ms / 50Hz = 20ms
