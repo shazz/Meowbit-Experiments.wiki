@@ -16,6 +16,27 @@
 
 ## API
 
+ - Image.loadbmp(filename, [x, y])
+ - Image.loadgif(filename, [x, y, callback])
+ - Image.loadjpeg(filename)
+ - Image.loadp16(filename)
+ - Image.loadp256(filename)
+
+Example:
+````python
+import pyb
+import framebuf
+import image
+
+fbuf = bytearray(160*128*2)
+tft = pyb.SCREEN()
+fb = framebuf.FrameBuffer(fbuf, 160, 128, framebuf.RGB565, 160)
+
+img = image.Image(fb)
+img.loadjpeg("images/test.jpg")
+tft.show(fb)
+````
+
 ## Performance
 
 Those number are the processing average time including
