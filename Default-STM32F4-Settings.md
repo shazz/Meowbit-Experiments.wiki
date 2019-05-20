@@ -57,12 +57,11 @@ CPU = VCO / PLLP = 224 / 4 = 56
 SDIO = ? (requires <48MHz)
 192 < PLNN < 432
 PLLP can only be 2, 4, 6, or 8.
--------------------------------------------------------------
 
-SYSCLK(CPU) = 56 
-AHB = SYSCLK(CPU) = 56
-APB1 = AHB / 4 = 14
-APB2 = AHB / 2 = 28
+ - SYSCLK(CPU) = 56 
+ - AHB = SYSCLK(CPU) = 56
+ - APB1 = AHB / 4 = 14
+ - APB2 = AHB / 2 = 28
 
 
 
