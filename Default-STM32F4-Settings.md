@@ -42,21 +42,23 @@ RCC_ClkInitStruct.APB2CLKDivider = calc_apb_div(ahb / apb2);
 ````
 
 That means:
- - PLLM : 12
- - PLLN : 336
- - PLLP : PLLP_DIV4
- - PLLQ : 7
- - AHBCLKDivider : RCC_SYSCLK_DIV1
- - APB1CLKDivider : RCC_HCLK_DIV4
- - APB2CLKDivider : RCC_HCLK_DIV2
+````
+PLLM : 12
+PLLN : 336
+PLLP : PLLP_DIV4
+PLLQ : 7
+AHBCLKDivider : RCC_SYSCLK_DIV1
+APB1CLKDivider : RCC_HCLK_DIV4
+APB2CLKDivider : RCC_HCLK_DIV2
 
- - VCO = HSE(PLL) * PLLN/PLLM = 8 * (336 / 12) = 224 (which is between the limits of 100 and 432)
- - USB = VCO / PLLQ = 224 / 7 = 32 (requires 48MHz)
- - PLL = VCO / PLLP = 224 / 4 = 56
- - CPU = VCO / PLLP = 224 / 4 = 56
- - SDIO = ? (requires <48MHz)
- - 192 < PLNN < 432
- - PLLP can only be 2, 4, 6, or 8.
+VCO = HSE(PLL) * PLLN/PLLM = 8 * (336 / 12) = 224 (which is between the limits of 100 and 432)
+USB = VCO / PLLQ = 224 / 7 = 32 (requires 48MHz)
+PLL = VCO / PLLP = 224 / 4 = 56
+CPU = VCO / PLLP = 224 / 4 = 56
+SDIO = ? (requires <48MHz)
+192 < PLNN < 432
+PLLP can only be 2, 4, 6, or 8.
+````
 
  - SYSCLK(CPU) = 56 
  - AHB = SYSCLK(CPU) = 56
