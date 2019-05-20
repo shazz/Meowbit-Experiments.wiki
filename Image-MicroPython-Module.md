@@ -61,7 +61,7 @@ Blitting to screen is not included.
 | P256+Py | PAL256 |  84 |  84 |  42  |  84  |        4.34        |      -23.64%     |
 
 Notes:
- - P16/P256+Py means it doesn't use the Module, the reading of the file content was done in Python using `f.readinto(fbuf)`. That's to see how managing the file in C is faster.
+ - P16/P256+Py means it doesn't use the Module, the reading of the file content was done in Python using `f.readinto(fbuf)`. That's to see how managing the file in C is faster (around +15% faster)
 
 ````python
 import pyb
